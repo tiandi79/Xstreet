@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>X 关注街区</title>
+<meta name="description" content="把今天回过我的人（不足再补我今天回复过的人）画成一座 3D 小镇：粉丝越多，房子占地越大——从小棚屋到大庄园。" />
+<meta name="theme-color" content="#cfe3f0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏘️</text></svg>" />
+<link rel="stylesheet" href="style.css?v=build-v19" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D 关注街区"></canvas>
+<div id="labels" aria-hidden="false"></div>
+
+<header class="panel topbar">
+  <div class="title-wrap">
+    <h1 id="title">X 关注街区</h1>
+    <p class="sub"><span id="sub-me">@…</span><span id="sub-date-wrap" hidden> · <span id="sub-date"></span></span> · <span id="sub-n">…</span> 位邻居</p>
+  </div>
+  <div class="tools">
+    <div class="street-settings" id="street-settings">
+      <button type="button" id="btn-refresh" class="btn-refresh" title="按今天的回复重新生成街区">刷新</button>
+      <a id="btn-log" class="btn-log" href="log?me=tiandi_zhang" title="查看这次刷新的请求日志">日志</a>
+    </div>
+    <div class="search-wrap" id="search-wrap">
+      <input id="search-input" type="search" placeholder="搜昵称或 @handle" autocomplete="off" enterkeyhint="search" aria-label="搜邻居" aria-autocomplete="list" aria-controls="search-dd" />
+      <button type="button" id="btn-locate" title="飞到匹配的邻居">定位</button>
+      <div id="search-dd" class="search-dd hidden" role="listbox"></div>
+    </div>
+    <button type="button" id="btn-random" title="随机飞到一位邻居">🎲 随机</button>
+    <button id="btn-walk" title="进入第一人称户外漫游（WASD + 鼠标）" aria-pressed="false">🚶 进入漫游</button>
+    <button id="btn-reset" title="回到俯视视角">⌖ 俯视</button>
+    <button id="btn-night" title="切换夜景" aria-pressed="false">夜景</button>
+    <button id="btn-labels" title="默认只显示我家的标签；点此显示/隐藏全部标签" aria-pressed="false">🏷 全部标签</button>
+    <button id="btn-rotate" title="自动旋转" aria-pressed="false">↻ 旋转</button>
+  </div>
+</header>
+
+<div id="example-banner" class="banner hidden">⚠ 当前为<b>示例数据</b>：关注账号仍在收集中，替换 data.json 即可更新</div>
+
+<details id="legend" class="panel legend" open>
+  <button type="button" class="close" id="legend-close" aria-label="关闭图例" title="关闭">×</button>
+  <summary>图例 · 占地面积怎么看？</summary>
+  <p class="lg-main">类型按<strong>绝对粉丝数</strong>定档（与「是我的 ×N」无关）<br/>占地参照粉 <b id="lg-base">5,000</b>：sizeRatio = 粉丝 ÷ 参照粉，边长 ≈ sizeRatio<sup>0.38</sup>（封顶 ×14）；刚够大庄园门槛的地块面积等于 2 个网球场。我家也走同一套规则</p>
+  <div class="lg-filter" id="lg-filter" role="group" aria-label="按档位筛选">
+    <button type="button" class="lg-chip active" data-filter="all">全部</button>
+    <button type="button" class="lg-chip" data-filter="min:villa">别墅及以上</button>
+    <button type="button" class="lg-chip" data-filter="min:estate">庄园及以上</button>
+    <button type="button" class="lg-chip" data-filter="only:palace">只看大庄园</button>
+    <button type="button" class="lg-chip lg-clear" data-filter="clear" title="清除筛选">清除筛选</button>
+  </div>
+  <ul class="lg-types" id="lg-types">
+    <li data-type="shack" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp0"></i></i><span><b>小棚屋</b> &lt; 1,000　迷你棚屋/披屋</span></li>
+    <li data-type="cottage" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp1"></i></i><span><b>小屋</b> 1,000 – 3,000　单层小院</span></li>
+    <li data-type="townhouse" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp2"></i></i><span><b>联排小宅</b> 3,000 – 8,000　窄面宽两层</span></li>
+    <li data-type="house" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp3"></i></i><span><b>独栋住宅</b> 8,000 – 20,000　两层带侧翼</span></li>
+    <li data-type="villa" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp4"></i></i><span><b>别墅</b> 20,000 – 50,000　侧翼 + 车库 + 泳池</span></li>
+    <li data-type="mansion" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp5"></i></i><span><b>大宅</b> 50,000 – 100,000　多翼大宅 + 大泳池</span></li>
+    <li data-type="estate" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp6"></i></i><span><b>庄园</b> 100,000 – 300,000　前庭喷泉 + 两翼围合</span></li>
+    <li data-type="palace" class="lg-type" title="点击开关此档"><i class="ico"><i class="fp fp7"></i></i><span><b>大庄园</b> ≥ 300,000　高厅穹顶塔楼、更大庭院</span></li>
+  </ul>
+  <p class="lg-note">点击档位可多选高亮；未选中档变暗。占地只比地块不比楼高。「是我的 ×N / 比我多/少粉丝」仅作对比信息，不定档。默认只显示我家标签；鼠标悬停（手机轻点）显示昵称 / 账号 / 粉丝数，点击查看详情。</p>
+</details>
+<button type="button" id="lg-reopen" class="lg-reopen hidden" title="打开图例">图例</button>
+
+<aside id="card" class="panel card hidden" role="dialog" aria-live="polite">
+  <button class="close" id="card-close" aria-label="关闭">×</button>
+  <div class="card-head">
+    <div class="avatar" id="card-avatar"></div>
+    <div class="who">
+      <div class="cname-wrap">
+        <div class="cname" id="card-name"></div>
+      </div>
+      <div class="chandle" id="card-handle"></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><span class="k">粉丝</span><b id="card-followers"></b></div>
+    <div><span class="k">是我的</span><b id="card-ratio"></b></div>
+  </div>
+  <div class="meta" id="card-meta"></div>
+  <a id="card-link" class="xlink" target="_blank" rel="noopener noreferrer">在 X 上查看 ↗</a>
+  <button type="button" id="card-copy-link" class="card-copy">复制邻居链接</button>
+</aside>
+
+<div id="tooltip" class="tooltip hidden" role="tooltip">
+  <div class="tt-row"><span class="k">昵称</span><b id="tt-name"></b></div>
+  <div class="tt-row"><span class="k">账号</span><span id="tt-handle"></span></div>
+  <div class="tt-row"><span class="k">粉丝数</span><b id="tt-followers"></b><em id="tt-ratio"></em></div>
+  <div class="tt-row tt-sub"><span class="k">占地</span><span id="tt-area"></span></div>
+</div>
+
+
+<aside id="build-cta" class="panel build-cta" role="complementary" aria-label="建设你自己的X街区">
+  <button type="button" class="close" id="build-cta-close" aria-label="关闭">×</button>
+  <p class="build-cta-title">建设你自己的X街区</p>
+  <p class="build-cta-body">填写你的 X 账号和房屋数量，生成属于你的关注街区。</p>
+  <button type="button" class="build-cta-btn" id="build-cta-open">开始建设</button>
+</aside>
+<button type="button" id="build-cta-reopen" class="build-cta-reopen hidden" title="建设你自己的X街区">自建街区</button>
+
+<div id="build-modal" class="build-modal hidden" role="dialog" aria-modal="true" aria-labelledby="build-modal-title">
+  <div class="build-modal-backdrop" id="build-modal-backdrop"></div>
+  <div class="build-modal-card panel">
+    <button type="button" class="close" id="build-modal-close" aria-label="关闭">×</button>
+    <p id="build-modal-title" class="build-modal-title">建设你自己的X街区</p>
+    <p class="build-modal-body">输入账号和房屋数量，确认后按此加载街区。</p>
+    <label class="build-field" for="build-me-input"><span class="st-lab">账号</span>
+      <input id="build-me-input" type="text" spellcheck="false" autocomplete="username" autocapitalize="off" maxlength="16" placeholder="@handle" aria-label="自己的 X 账号" />
+    </label>
+    <label class="build-field" for="build-n-input"><span class="st-lab">房屋数量</span>
+      <input id="build-n-input" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="50" aria-label="房屋数量" />
+    </label>
+    <button type="button" class="build-cta-btn" id="build-modal-confirm">确认</button>
+  </div>
+</div>
+
+<aside id="minimap" class="panel minimap" aria-label="迷你地图">
+  <div class="mm-head">
+    <span class="mm-title">街区地图</span>
+    <div class="mm-actions">
+      <button type="button" id="mm-fold" title="折叠/展开" aria-pressed="false">▾</button>
+      <button type="button" id="mm-close" title="关闭迷你地图" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="mm-body">
+    <canvas id="mm-canvas" width="200" height="200" aria-label="点击飞到房子"></canvas>
+  </div>
+</aside>
+<button type="button" id="mm-reopen" class="mm-reopen hidden" title="打开迷你地图">地图</button>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<div id="walk-gate" class="walk-gate hidden" role="dialog" aria-modal="false" aria-labelledby="walk-gate-title">
+  <div class="walk-gate-card">
+    <div id="walk-gate-title" class="walk-gate-title">点击继续开始漫游</div>
+    <div class="walk-gate-sub">WASD 移动 · 鼠标视角 · Shift 奔跑<br/>Esc 解锁指针 · 点「退出漫游」或再按 Esc /「俯视」退出</div>
+    <div class="walk-gate-actions">
+      <button type="button" id="walk-gate-continue" class="walk-gate-btn primary">继续漫游</button>
+      <button type="button" id="walk-gate-exit" class="walk-gate-btn">退出漫游</button>
+    </div>
+  </div>
+</div>
+<div id="walk-hud" class="walk-hud hidden" aria-live="polite">
+  <span>WASD 移动</span><span>鼠标视角</span><span>Shift 奔跑</span><span>Esc 解锁 · 继续 / 退出</span><span id="walk-hud-hint" class="walk-hud-hint">点击画面锁定指针</span>
+</div>
+<div id="refresh-panel" class="panel refresh-panel hidden" role="status" aria-live="polite">
+  <div class="rf-title" id="rf-title">正在刷新街区</div>
+  <div class="rf-msg" id="rf-msg">准备中…</div>
+  <div class="rf-bar" aria-hidden="true"><div class="rf-bar-fill" id="rf-bar-fill"></div></div>
+  <button type="button" id="rf-close" class="rf-close hidden">知道了</button>
+</div>
+<div id="loading" class="loading"><div class="spinner"></div><span>正在建造街区…</span></div>
+<div id="error" class="error hidden"></div>
+<div id="collect-warning" class="collect-warning hidden" hidden>
+  <button type="button" class="cw-close" id="collect-warning-close" aria-label="关闭">×</button>
+  <div id="collect-warning-text"></div>
+</div>
+
+<script type="module" src="app.js?v=build-v19"></script>
+</body>
+</html>

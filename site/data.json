@@ -1,0 +1,416 @@
+{
+  "me": {
+    "handle": "tiandi_zhang",
+    "name": "Tiandi zhang",
+    "followers": 3545,
+    "avatar_url": "https://pbs.twimg.com/profile_images/1465451005/1_tiandi79_400x400.jpg"
+  },
+  "source": "今天回过我的人，不足再补我今天回复过的人 · 2026-11-12 · n=50",
+  "collected_at": "2026-11-12 14:47:38 Asia/Shanghai",
+  "step1_count": 14,
+  "step2_count": 36,
+  "target": 50,
+  "day": "2026-11-12",
+  "originals_today": 5,
+  "following": [
+    {
+      "rank": 1,
+      "handle": "ILoveWildDreams",
+      "name": "ILoveWildDreams2026",
+      "followers": 6629,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2108714319349481472/Hoz-8xxe_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 2,
+      "handle": "Xqqc1w",
+      "name": "梭哈头子",
+      "followers": 5969,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2107304154427510784/lqJU9Qd9_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 3,
+      "handle": "julsix2333",
+      "name": "柒月陸",
+      "followers": 5838,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110124838740447232/uNuVayuG_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 4,
+      "handle": "peng815",
+      "name": "人生如棋",
+      "followers": 5109,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2112005030681403392/Pz_ZwX_U_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 5,
+      "handle": "Waterfullsun",
+      "name": "土十四 🔶",
+      "followers": 8097,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2111932496506155008/JIvnSy09_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 6,
+      "handle": "hanqing1120",
+      "name": "汉卿 | hanqing",
+      "followers": 19448,
+      "avatar_url": "https://pbs.twimg.com/profile_images/1854784776252895233/igZNfFGg_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 7,
+      "handle": "ZHAOlb8r",
+      "name": "哒哒鲨鲨",
+      "followers": 8063,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110346185991188480/sln-Md_R_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 8,
+      "handle": "abc123953468547",
+      "name": "A1terE&o",
+      "followers": 3380,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2047090453011447808/5loko1z1_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 9,
+      "handle": "Pengchenop",
+      "name": "黑大王",
+      "followers": 11380,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2112602217345859584/Dyhb_fpM_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 10,
+      "handle": "choiceone88",
+      "name": "one choice",
+      "followers": 8178,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2074497245680893952/OqzYydFP_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 11,
+      "handle": "DawangDev",
+      "name": "大王的 AI 实战笔记",
+      "followers": 746,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2118546433234321409/997Iuk1E_400x400.png",
+      "mutual": true
+    },
+    {
+      "rank": 12,
+      "handle": "AppleGan97",
+      "name": "Apple Gan",
+      "followers": 3365,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2107131042783956992/ioLQq2Gb_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 13,
+      "handle": "HieOrbit",
+      "name": "黑叔叔",
+      "followers": 4274,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110034784953257984/I2wN-26b_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 14,
+      "handle": "l1483705",
+      "name": "开坦克的贝塔",
+      "followers": 2111,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2004522685876047872/eqRRPBw9_400x400.png",
+      "mutual": true
+    },
+    {
+      "rank": 15,
+      "handle": "DISONYYDS",
+      "name": "Dison",
+      "followers": 13451,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2046276343328051200/L7dITeMv_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 16,
+      "handle": "yisvin",
+      "name": "蚊子",
+      "followers": 8520,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2014145046950412289/7nLv9XAI_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 17,
+      "handle": "kakabb88",
+      "name": "卡卡大王",
+      "followers": 4013,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2116065837400662016/FbSWppL0_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 18,
+      "handle": "EVAtk7b",
+      "name": "EVA",
+      "followers": 8829,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2102056790187970560/A6Q_TQV9_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 19,
+      "handle": "MrPeanutVlog",
+      "name": "北美花生",
+      "followers": 22584,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2050722684716343296/jBOoL6Hx_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 20,
+      "handle": "SeanAPanda",
+      "name": "冈坂日川",
+      "followers": 1103,
+      "avatar_url": "https://pbs.twimg.com/profile_images/1925352312870232064/ltbhMeaE_400x400.jpg"
+    },
+    {
+      "rank": 21,
+      "handle": "FileS645",
+      "name": "不懂挣钱的海绵宝宝",
+      "followers": 7326,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2110592730401480704/P07i4sri_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 22,
+      "handle": "LabaoG29889",
+      "name": "labao gao",
+      "followers": 924,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2041788368409833473/oLwMYKRE_400x400.png",
+      "mutual": true
+    },
+    {
+      "rank": 23,
+      "handle": "wrt_win",
+      "name": "文若棠",
+      "followers": 6578,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2116568945876709376/yWzrCIn3_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 24,
+      "handle": "wjamdoing",
+      "name": "modigliani",
+      "followers": 7306,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2085368123356823553/9TVFZKhx_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 25,
+      "handle": "z1530359581",
+      "name": "ゆき（Yuki）",
+      "followers": 8267,
+      "avatar_url": "https://pbs.twimg.com/profile_images/1768066265711775744/IhSQ49H8_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 26,
+      "handle": "Gqing0930",
+      "name": "Gqing",
+      "followers": 10306,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2107460027778764800/6UPwBEZa_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 27,
+      "handle": "QianRay_xiao",
+      "name": "QianRay",
+      "followers": 9549,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2107301126525849600/jJuEUR5Z_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 28,
+      "handle": "363185052L",
+      "name": "围城",
+      "followers": 6820,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2120548843343446016/X6UA1KkM_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 29,
+      "handle": "IWVRsaOuHo2dFxo",
+      "name": "代码余生",
+      "followers": 2323,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2091202543116562433/I_9jtZHC_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 30,
+      "handle": "G1383290",
+      "name": "G",
+      "followers": 8785,
+      "avatar_url": "https://pbs.twimg.com/profile_images/1951546142380138497/BO2QEYRJ_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 31,
+      "handle": "Icechenbb1",
+      "name": "Icechen（薄肌版）",
+      "followers": 5511,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2108821248239411200/DhCH4Tl1_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 32,
+      "handle": "cheny71674110",
+      "name": "xu xian",
+      "followers": 9312,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2112549178715013120/l0gXhKSs_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 33,
+      "handle": "NiuNiu99911",
+      "name": "牛牛不讲理",
+      "followers": 7637,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2112192898729213952/Ev9v3rnJ_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 34,
+      "handle": "yueqi02",
+      "name": "岡田一郎",
+      "followers": 2377,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2053670168874659841/NSeackU3_400x400.jpg"
+    },
+    {
+      "rank": 35,
+      "handle": "Wutongshu2732",
+      "name": "Elara",
+      "followers": 18469,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2075515252121436160/1GtB7XrA_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 36,
+      "handle": "wubuke_",
+      "name": "吴不可",
+      "followers": 11494,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2106395978903560192/3jhRMdP2_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 37,
+      "handle": "xiaoxie80",
+      "name": "黄小邪",
+      "followers": 7090,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2102227762539065344/Rhg4lK8C_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 38,
+      "handle": "mftai666",
+      "name": "墨菲特（肌薄版）",
+      "followers": 9033,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2106997827994017792/fQ5Z3Q3g_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 39,
+      "handle": "XINSHIDAIGO",
+      "name": "墨鏡",
+      "followers": 11547,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2106726460178251776/EGoIEtzs_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 40,
+      "handle": "humoni_moonix",
+      "name": "胡墨尼moonix",
+      "followers": 9077,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2026925385955651584/kE8jvceL_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 41,
+      "handle": "sujing110",
+      "name": "一枝独秀SJ/苏静",
+      "followers": 318941,
+      "avatar_url": "https://pbs.twimg.com/profile_images/1895700461073608704/3y6HyhKJ_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 42,
+      "handle": "taketokennn",
+      "name": "鹍哥",
+      "followers": 7686,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2089613282420441089/2Mig-hBn_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 43,
+      "handle": "RichWang013",
+      "name": "王瑞驰Rich",
+      "followers": 10654,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2107568928536834049/mZcXtrLO_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 44,
+      "handle": "iecbearli",
+      "name": "白熊发疯君",
+      "followers": 5143,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2088876481183432704/bJNY-n0P_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 45,
+      "handle": "heydengai",
+      "name": "小邓同学",
+      "followers": 7621,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2106014580275376128/kdj3YX0L_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 46,
+      "handle": "Bitcoin_2026",
+      "name": "林夕",
+      "followers": 3178,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2117598386576863232/M7xvAAze_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 47,
+      "handle": "9ovovov",
+      "name": "摇一摇",
+      "followers": 6004,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2112820822259953664/ttf_QpeK_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 48,
+      "handle": "WKXbud",
+      "name": "顾文",
+      "followers": 5348,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2104430476320772096/dJ9LDaYq_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 49,
+      "handle": "Georgeandh",
+      "name": "The Market Cat",
+      "followers": 3440,
+      "avatar_url": "https://pbs.twimg.com/profile_images/2109156525671636992/r_b9mDek_400x400.jpg",
+      "mutual": true
+    },
+    {
+      "rank": 50,
+      "handle": "MuY_TF001",
+      "name": "枕风而眠",
+      "followers": 7645,
+      "avatar_url": "https://pbs.twimg.com/profile_images/1992158381583609856/Jbw4GxPf_400x400.jpg",
+      "mutual": true
+    }
+  ],
+  "mutual_count": 48
+}

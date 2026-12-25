@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>刷新日志 · X 关注街区</title>
+<meta name="theme-color" content="#cfe3f0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏘️</text></svg>" />
+<style>
+:root{
+  --ink:#1f2a33; --muted:#5d6b76; --accent:#ff7a3d; --accent2:#2f80ed;
+  --glass:rgba(255,255,255,.82); --line:rgba(31,42,51,.10);
+  --font:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ok:#1b7f4a; --warn:#9a6b00; --err:#a33;
+  --ok-bg:#e7f6ee; --warn-bg:#fff4d6; --err-bg:#fdecea; --info-bg:#eef4ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#cfe3f0;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{padding:20px 16px 40px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:22px;letter-spacing:.4px}
+h1::before{content:"📋 "}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.back{font:600 13px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;text-decoration:none}
+.back:hover{border-color:var(--accent2);color:var(--accent2);text-decoration:none}
+.panel{background:var(--glass);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(20,40,60,.16);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 14px}
+.meta div{min-width:0}
+.k{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.v{font-weight:700;font-size:13.5px;word-break:break-all}
+.note{margin:10px 0 0;font-size:13px;color:#3d4a54;line-height:1.55;background:#fff8e8;border:1px solid #f1d98a;border-radius:10px;padding:8px 10px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.toolbar h2{margin:0;font-size:15px;flex:1}
+button{font:600 13px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--accent2);color:var(--accent2)}
+.live{color:var(--accent2);font-size:12px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:86px 64px 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.45}
+.row.info{background:var(--info-bg)}
+.row.warn{background:var(--warn-bg)}
+.row.error{background:var(--err-bg)}
+.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;padding-top:1px}
+.lvl{font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;text-align:center;align-self:start}
+.lvl.info{color:#1b5fcf;background:#dce8ff}
+.lvl.warn{color:var(--warn);background:#ffe9a8}
+.lvl.error{color:#fff;background:var(--err)}
+.msg{min-width:0;word-break:break-word}
+.msg .ev{display:inline-block;font-size:11px;font-weight:700;color:var(--muted);margin-right:6px}
+.detail{display:block;margin-top:2px;color:var(--muted);font-size:11.5px}
+.empty{color:var(--muted);padding:20px 8px;text-align:center}
+.errbox{color:var(--err);background:var(--err-bg);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+@media (max-width:640px){
+  .row{grid-template-columns:70px 52px 1fr;padding:7px 8px}
+  h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>刷新日志</h1>
+      <p class="sub" id="sub">用来看每次刷新卡在哪一次请求，时间都是上海时间。</p>
+    </div>
+    <a class="back" id="back" href="/">← 回到街区</a>
+  </div>
+  <section class="panel" id="summary">
+    <div class="meta" id="meta"><div class="empty">正在读取日志…</div></div>
+    <p class="note" id="note" hidden></p>
+  </section>
+  <section class="panel">
+    <div class="toolbar">
+      <h2>这一次</h2>
+      <span class="live" id="live" hidden>进行中，每秒刷新</span>
+      <button type="button" id="btn-reload">刷新</button>
+    </div>
+    <div id="err" class="errbox" hidden></div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <section class="panel" id="prev-wrap" hidden>
+    <div class="toolbar"><h2>上一次</h2></div>
+    <div class="rows" id="prev-rows"></div>
+  </section>
+</div>
+<script>
+const DEFAULT_HANDLE = "tiandi_zhang";
+const evLabel = {
+  start: "开始",
+  stage: "进度",
+  request_start: "请求",
+  retry: "重试",
+  request_ok: "成功",
+  request_fail: "失败",
+  page_retry: "翻页重试",
+  page_skip: "跳过",
+  stale_clear: "超时中断",
+  done: "完成",
+  error: "出错",
+  stuck: "卡住",
+};
+const stateLabel = {
+  running: "进行中",
+  done: "完成",
+  error: "失败",
+  stale: "超时中断",
+  idle: "空闲",
+};
+
+function handleFromUrl() {
+  const sp = new URLSearchParams(location.search);
+  const raw = (sp.get("me") || sp.get("handle") || "").trim().replace(/^@+/, "").toLowerCase();
+  if (!raw) return DEFAULT_HANDLE;
+  if (!/^[a-z0-9_]{1,15}$/.test(raw)) return "";
+  return raw;
+}
+
+function targetFromUrl(logTarget) {
+  const sp = new URLSearchParams(location.search);
+  const raw = sp.get("n") || sp.get("target") || "";
+  const n = Math.round(Number(raw));
+  if (Number.isFinite(n) && n >= 1 && n <= 100) return n;
+  const fromLog = Math.round(Number(logTarget));
+  if (Number.isFinite(fromLog) && fromLog >= 1 && fromLog <= 100) return fromLog;
+  return 0;
+}
+
+function setBackLink(handle, logTarget) {
+  const back = document.getElementById("back");
+  if (!back || !handle) return;
+  const n = targetFromUrl(logTarget);
+  back.href = "/?me=" + encodeURIComponent(handle) + (n ? ("&n=" + encodeURIComponent(String(n))) : "");
+}
+
+function fmtFull(ms) {
+  if (!ms) return "—";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date(ms));
+  const m = Object.fromEntries(parts.filter((p) => p.type !== "literal").map((p) => [p.type, p.value]));
+  const hour = m.hour === "24" ? "00" : m.hour;
+  return `${m.year}-${m.month}-${m.day} ${hour}:${m.minute}:${m.second} 上海时间`;
+}
+
+function fmtTime(ms) {
+  if (!ms) return "—";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date(ms));
+  const m = Object.fromEntries(parts.filter((p) => p.type !== "literal").map((p) => [p.type, p.value]));
+  const hour = m.hour === "24" ? "00" : m.hour;
+  return `${hour}:${m.minute}:${m.second}`;
+}
+
+function cell(k, v) {
+  return `<div><span class="k">${k}</span><span class="v">${v}</span></div>`;
+}
+
+function renderEvents(el, events) {
+  if (!events || !events.length) {
+    el.innerHTML = `<div class="empty">还没有请求记录。</div>`;
+    return;
+  }
+  el.innerHTML = events.map((ev) => {
+    const level = ev.level || "info";
+    const bits = [];
+    if (ev.status) bits.push("HTTP " + ev.status);
+    if (ev.duration_ms != null) bits.push(ev.duration_ms + "ms");
+    if (ev.attempt && ev.retries) bits.push(`第 ${ev.attempt}/${ev.retries} 次`);
+    else if (ev.attempt) bits.push(`第 ${ev.attempt} 次`);
+    if (ev.page) bits.push("第 " + ev.page + " 页");
+    const detail = bits.length ? `<span class="detail">${bits.join(" · ")}</span>` : "";
+    const label = evLabel[ev.event] || ev.event || "";
+    return `<div class="row ${level}">
+      <div class="time">${fmtTime(ev.t)}</div>
+      <div class="lvl ${level}">${level === "error" ? "错误" : level === "warn" ? "警告" : "信息"}</div>
+      <div class="msg"><span class="ev">${label}</span>${ev.message || ""}${detail}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderLog(log, handle) {
+  const meta = document.getElementById("meta");
+  const note = document.getElementById("note");
+  if (!log || !(log.events || []).length && !log.started_at) {
+    meta.innerHTML = `<div class="empty">还没有 @${handle} 的刷新日志。回到街区点一次「刷新」，这里就会记下每次请求。</div>`;
+    note.hidden = true;
+    document.getElementById("rows").innerHTML = "";
+    return;
+  }
+  meta.innerHTML = [
+    cell("账号", "@" + (log.handle || handle)),
+    cell("状态", stateLabel[log.state] || log.state || "—"),
+    cell("目标邻居", log.target || "—"),
+    cell("开始", fmtFull(log.started_at)),
+    cell("最近更新", fmtFull(log.updated_at)),
+    cell("结束", fmtFull(log.ended_at)),
+  ].join("");
+  if (log.note) {
+    note.hidden = false;
+    note.textContent = log.note;
+  } else {
+    note.hidden = true;
+  }
+  renderEvents(document.getElementById("rows"), log.events || []);
+}
+
+async function load() {
+  const handle = handleFromUrl();
+  const back = document.getElementById("back");
+  const err = document.getElementById("err");
+  if (!handle) {
+    err.hidden = false;
+    err.textContent = "账号格式不对：只要 1–15 位字母、数字或下划线";
+    return false;
+  }
+  setBackLink(handle);
+  try {
+    const res = await fetch("/api/refresh/log?handle=" + encodeURIComponent(handle), { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error((data && data.message) || ("HTTP " + res.status));
+    }
+    err.hidden = true;
+    setBackLink(data.handle || handle, data.log && data.log.target);
+    renderLog(data.log, data.handle || handle);
+    const prevWrap = document.getElementById("prev-wrap");
+    if (data.prev && (data.prev.events || []).length) {
+      prevWrap.hidden = false;
+      renderEvents(document.getElementById("prev-rows"), data.prev.events);
+    } else {
+      prevWrap.hidden = true;
+    }
+    const running = data.log && data.log.state === "running";
+    document.getElementById("live").hidden = !running;
+    return running;
+  } catch (e) {
+    err.hidden = false;
+    err.textContent = "读取日志失败：" + (e.message || e);
+    return false;
+  }
+}
+
+let timer = 0;
+async function tick() {
+  const running = await load();
+  clearTimeout(timer);
+  timer = setTimeout(tick, running ? 1000 : 8000);
+}
+document.getElementById("btn-reload").addEventListener("click", () => { tick(); });
+tick();
+</script>
+</body>
+</html>

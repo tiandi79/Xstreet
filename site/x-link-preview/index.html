@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X 发帖后，左下角为什么会出现「来自 xxx.com」</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="X 发帖后，左下角为什么会出现「来自 xxx.com」">
+  <meta name="twitter:description" content="用 X互动助手 页面说明：左下角「来自 xxx.com」是链接预览卡按外链域名自动标上的。预览图写在网页 head 里，把网址贴进写帖框就能看预览，不必公开发帖。">
+  <meta name="twitter:image" content="https://x-following-houses.tiandi-zhang.workers.dev/x-link-preview/share.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="x-following-houses.tiandi-zhang.workers.dev">
+  <meta property="og:url" content="https://x-following-houses.tiandi-zhang.workers.dev/x-link-preview/">
+  <meta property="og:title" content="X 发帖后，左下角为什么会出现「来自 xxx.com」">
+  <meta property="og:description" content="用 X互动助手 页面说明：左下角「来自 xxx.com」是链接预览卡按外链域名自动标上的。预览图写在网页 head 里，把网址贴进写帖框就能看预览，不必公开发帖。">
+  <meta property="og:image" content="https://x-following-houses.tiandi-zhang.workers.dev/x-link-preview/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="教程封面：X 发帖后，左下角为什么会出现「来自 xxx.com」">
+  <link rel="canonical" href="https://x-following-houses.tiandi-zhang.workers.dev/x-link-preview/">
+  <meta name="description" content="用 X互动助手 页面说明：左下角「来自 xxx.com」是链接预览卡按外链域名自动标上的。预览图写在网页 head 里，把网址贴进写帖框就能看预览，不必公开发帖。">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffaf3;
+      --ink: #1c1a16;
+      --muted: #5c574e;
+      --line: #e3d9c8;
+      --accent: #8a6a2a;
+      --code-bg: #1c1a16;
+      --code-ink: #f4efe6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      line-height: 1.85;
+      font-size: 18px;
+    }
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 22px 88px;
+    }
+    header .kicker {
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.25;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+    .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+    h2 {
+      font-size: 22px;
+      margin: 36px 0 12px;
+      padding-top: 8px;
+    }
+    p { margin: 0 0 16px; }
+    .figure {
+      margin: 28px 0 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 12px 16px 14px;
+      line-height: 1.6;
+    }
+    a { color: #6b4f1d; }
+    code, .url {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      word-break: break-all;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0 0 18px;
+    }
+    .note {
+      border-left: 3px solid var(--accent);
+      padding: 2px 0 2px 14px;
+      color: var(--muted);
+      margin: 8px 0 20px;
+    }
+  </style>
+</head>
+<body>
+    <div class="page">
+    <header>
+      <p class="kicker">教程</p>
+      <h1>X 发帖后，左下角为什么会出现「来自 xxx.com」</h1>
+      <p class="lead">不是在 X 的文章编辑器里上传一张封面，就会出现这行字。它是你发外链时，X 自动生成的链接预览卡带出来的。下面用「X互动助手」这个页面来说明。</p>
+    </header>
+
+    <figure class="figure">
+      <img src="example.jpg" width="1200" height="900" alt="写帖框预览示意：大图为 X互动助手，左下角标着来自 x-following-houses.tiandi-zhang.workers.dev">
+      <figcaption>写帖框预览示意。把 <span class="url">https://x-following-houses.tiandi-zhang.workers.dev/replies</span> 贴进写帖框，就会拉出这样的大图卡。红线标出的左下角「来自 x-following-houses.tiandi-zhang.workers.dev」，是 X 按网址域名自动标上的，不是自己打进图里的水印。</figcaption>
+    </figure>
+
+    <h2>它是怎么来的</h2>
+    <p>X 看到帖子里有一个网址，就会去抓那个页面的 head。如果页面写了 <code>twitter:card=summary_large_image</code>，再配上 <code>og:title</code>、<code>og:description</code>、<code>og:image</code>（完整的 https 地址），就会生成一张大图预览卡。左下角「来自 xxx.com」（有的界面会写成「自 xxx.com」）是按你贴出的网址最终落到的域名自动标上的。这个例子贴出的是 workers.dev 上的 X互动助手页面，所以左下角就是 <span class="url">x-following-houses.tiandi-zhang.workers.dev</span>。</p>
+    <p>预览大图必须是事先放在网站上的静态图，JPG、PNG 或 WebP 都可以。建议大约 1200×600（2:1），文件不要超过 5MB。动态图、需要登录才能看到的图，X 往往抓不到。</p>
+
+    <h2>要出现「来自 你的域名」，你需要做什么</h2>
+    <p>先做一个带大图的页面，放到你自己的网站上。再在 X 里发这个网址。封面图不会自动变成这张卡，左下角也不会因为你上传了封面就出现「来自 xxx.com」。</p>
+    <p>如果这个网址 301 跳到另一个域名，角标会变成跳转后的那个域名。要角标显示你想要的域名，页面就要直接在这个域名下打开，不要再跳走。</p>
+    <p>X 的抓取程序（Twitterbot）还得能访问到你的网站。页面标签写对了，但线路过不了，预览卡也出不来。这篇教程同时放在 replies.tiandiyoyo.com 和 workers.dev 上：前者在国内服务器，写帖框里往往只有一条光链；后者在 Cloudflare 上，可以正常出卡。</p>
+
+    <h2>怎么自己先看效果</h2>
+    <p>打开 X 的写帖框，把网址贴进去，一般就会出现预览，不必先公开发帖。官方原来的 Card Validator 已经没有了。</p>
+    <p>如果你改过标题、说明或预览图，X 可能还缓存着旧的。可以在网址后面临时加一个参数再贴一次，比如 <code>?v=2</code>。</p>
+
+    <h2>这篇本身就是示范</h2>
+    <p>你现在看的这篇，head 里已经写好了预览标签，并配了一张 1200×600 的静态图。把本页网址贴进写帖框，就能看到同样的机制。若要左下角显示 replies.tiandiyoyo.com，需要这个域名能被 X 抓到；目前更稳妥的是用上面这个 workers.dev 上的 X互动助手页来验证。</p>
+
+    <h2>小提示</h2>
+    <p>预览图地址要用完整的 https，不要用相对路径。图的比例尽量接近 2:1，避免被裁得太难看。改完先自己预览，再正式发。</p>
+    </div>
+</body>
+</html>

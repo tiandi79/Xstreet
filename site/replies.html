@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X互动助手</title>
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="description" content="看今天谁回过你的主贴，以及你有没有去回对方的主贴。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="X互动助手" />
+  <meta name="twitter:description" content="看今天谁回过你的主贴，以及你有没有去回对方的主贴。" />
+  <meta name="twitter:image" content="https://x-following-houses.tiandi-zhang.workers.dev/replies-og.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="X互动助手" />
+  <meta property="og:url" content="https://x-following-houses.tiandi-zhang.workers.dev/replies" />
+  <meta property="og:title" content="X互动助手" />
+  <meta property="og:description" content="看今天谁回过你的主贴，以及你有没有去回对方的主贴。" />
+  <meta property="og:image" content="https://x-following-houses.tiandi-zhang.workers.dev/replies-og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="600" />
+  <meta property="og:image:alt" content="X互动助手" />
+  <link rel="canonical" href="https://x-following-houses.tiandi-zhang.workers.dev/replies" />
+  <link rel="stylesheet" href="replies.css?v=8" />
+  <link rel="stylesheet" href="replies-rates.css?v=9" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>X互动助手</h1>
+      <p class="sub" id="sub">看今天谁回过你的主贴，以及你有没有去回对方的主贴。</p>
+    </header>
+    <form class="toolbar" id="form">
+      <input id="handle" type="text" maxlength="15" placeholder="X 账号，例如 tiandi_zhang" autocomplete="username" />
+      <button type="submit" id="btn">刷新</button>
+      <button type="button" id="share-btn" class="share" disabled>发到 X</button>
+      <button type="button" id="backfill-btn" class="backfill" hidden>临时补全对方来过</button>
+    </form>
+    <div class="progress-wrap" id="progress-wrap">
+      <p class="progress-msg" id="progress-msg">正在整理…</p>
+      <div class="bar"><span id="bar"></span></div>
+    </div>
+    <p class="error" id="error" hidden></p>
+    <p class="notice" id="notice" hidden></p>
+    <p class="collect-warning" id="collect-warning" hidden></p>
+    <p class="counts" id="counts" hidden></p>
+    <section>
+      <h2>还没去回对方主贴 <span class="n" id="unreplied-n"></span></h2>
+      <div class="list" id="unreplied"></div>
+    </section>
+    <section>
+      <h2>已经回过对方主贴 <span class="n" id="replied-n"></span></h2>
+      <div class="list" id="replied"></div>
+    </section>
+    <p class="collect-warning" id="avatar-cap-notice" hidden></p>
+    <section class="rates-section">
+      <h2>今天互动的人 <span class="n" id="rates-outbound-n"></span></h2>
+      <p class="section-hint">红圈一排你还没去回，绿圈一排你已回；橙圈一排是你回了、对方没来。</p>
+      <div class="rates-outbound-groups" id="rates-outbound"></div>
+    </section>
+    <section class="rates-section">
+      <div class="rates-head">
+        <h2>互动率 <span class="n" id="rates-n"></span></h2>
+        <label class="rates-sort-label">排序
+          <select id="rates-sort">
+            <option value="my_desc" selected>我去回过的天数多→少</option>
+            <option value="rate_desc">百分比从高到低</option>
+            <option value="rate_asc">百分比从低到高</option>
+            <option value="name">按名字</option>
+          </select>
+        </label>
+      </div>
+      <p class="section-hint" id="rates-hint">互动率 = 对方来过你主贴的天数 ÷ 你去回过对方的天数。从上线后第一次刷新开始累计。</p>
+      <p class="rates-note" id="rates-note" hidden></p>
+      <div class="rates-list" id="rates-list"></div>
+    </section>
+    <a class="home" href="./">返回 X 关注街区</a>
+  </div>
+  <script src="replies-rates.js?v=9"></script>
+  <script src="replies.js?v=15"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* 互动率新栏：独立样式，不改 replies.css */
+.rates-section { margin-bottom: 28px; }
+.rates-section .section-hint {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--muted, #6b645a);
+}
+.rates-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.rates-head h2 { margin: 0; font-size: 18px; }
+.rates-head .n { font-size: 14px; font-weight: 500; color: var(--muted, #6b645a); }
+.rates-sort-label {
+  font-size: 13px;
+  color: var(--muted, #6b645a);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rates-sort-label select {
+  height: 32px;
+  border: 1px solid var(--line, #e4ddd2);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  padding: 0 8px;
+}
+.rates-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line, #e4ddd2);
+  font-size: 13px;
+  color: var(--muted, #6b645a);
+}
+.rates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rate-row {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #e4ddd2);
+  text-decoration: none;
+  color: inherit;
+}
+.rate-row .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line, #e4ddd2);
+}
+.rate-row .meta { min-width: 0; }
+.rate-row .name {
+  margin: 0;
+  font-weight: 650;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rate-row .handle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted, #6b645a);
+}
+.rate-row .counts-line {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted, #6b645a);
+}
+.rate-pcts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  min-width: 4.5em;
+}
+.rate-pct {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: right;
+}
+.rate-pct-global {
+  font-size: 14px;
+  font-weight: 650;
+  text-align: right;
+  color: #3c5f9a;
+}
+.rate-pct.zero { color: #9b2218; }
+.rate-pct.mid { color: #8a5a00; }
+.rate-pct.high { color: #146b43; }
+.rate-pct.na { color: var(--muted, #6b645a); font-size: 13px; font-weight: 600; }
+.card.outbound .avatar { border-color: #c9852c; }
+.card.outbound .tip .badge { background: #c9852c; color: #fff; }
+
+.card.came-unreplied .avatar { border-color: var(--unreplied-line, #e24c3f); }
+.card.came-replied .avatar { border-color: var(--replied-line, #2f9e6a); }
+.card.came-unreplied .tip .badge { background: var(--unreplied-line, #e24c3f); color: #fff; }
+.card.came-replied .tip .badge { background: var(--replied-line, #2f9e6a); color: #fff; }
+
+
+/* 今天互动的人：按圈色分行 */
+.rates-outbound-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.outbound-row-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #6b645a);
+}
+.outbound-row-came-unreplied .outbound-row-label { color: var(--unreplied-line, #e24c3f); }
+.outbound-row-came-replied .outbound-row-label { color: var(--replied-line, #2f9e6a); }
+.outbound-row-outbound .outbound-row-label { color: #c9852c; }
+.outbound-row-list {
+  /* reuse page .list avatar grid from replies.css */
+}
+/* 主人 12:30：页面上不要再显示原来那两栏。replies.js 仍照旧填数据，「发到 X」不变。 */
+section:has(#unreplied),
+section:has(#replied) {
+  display: none;
+}
+
+/* 主人 12:43：不要显示头顶那句统计、「今天互动的人」标题和人数、以及红绿橙那句说明。三排头像留下。replies.js 不改。 */
+p.counts#counts { display: none !important; }
+.rates-section:has(#rates-outbound) > h2,
+.rates-section:has(#rates-outbound) > .section-hint { display: none; }
+
+/* 主人 12:45：互动率下面那两句说明不要。标题、人数、排序和名单留下。JS 不改。 */
+.rates-section:has(#rates-list) > .section-hint,
+.rates-section:has(#rates-list) > .rates-note {
+  display: none !important;
+}

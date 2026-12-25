@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS store (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  expires_at INTEGER
+);
